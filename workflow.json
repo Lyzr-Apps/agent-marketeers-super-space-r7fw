@@ -1,0 +1,91 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Marketing Brief",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Marketing Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "698f3a9fbfc1a00f734aa677"
+    },
+    {
+      "id": "content_writer",
+      "type": "Agent",
+      "label": "Content Writer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698f3a8606705e6c39481ba5"
+    },
+    {
+      "id": "seo_analyst",
+      "type": "Agent",
+      "label": "SEO Analyst Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698f3a7606705e6c39481ba1"
+    },
+    {
+      "id": "graphics_generator",
+      "type": "Agent",
+      "label": "Graphics Generator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698f3a7606705e6c39481ba3"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Marketing Package",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "content_writer" },
+    { "source": "manager_agent", "target": "seo_analyst" },
+    { "source": "manager_agent", "target": "graphics_generator" },
+    { "source": "content_writer", "target": "output_node" },
+    { "source": "seo_analyst", "target": "output_node" },
+    { "source": "graphics_generator", "target": "output_node" }
+  ],
+  "agents": {
+    "manager_agent": {
+      "agent_id": "698f3a9fbfc1a00f734aa677",
+      "name": "Marketing Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "698f3a8606705e6c39481ba5",
+        "698f3a7606705e6c39481ba1",
+        "698f3a7606705e6c39481ba3"
+      ]
+    },
+    "content_writer": {
+      "agent_id": "698f3a8606705e6c39481ba5",
+      "name": "Content Writer Agent",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "seo_analyst": {
+      "agent_id": "698f3a7606705e6c39481ba1",
+      "name": "SEO Analyst Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-reasoning-pro"
+    },
+    "graphics_generator": {
+      "agent_id": "698f3a7606705e6c39481ba3",
+      "name": "Graphics Generator Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "image_output_config": {
+        "model": "gemini/gemini-3-pro-image-preview"
+      }
+    }
+  }
+}

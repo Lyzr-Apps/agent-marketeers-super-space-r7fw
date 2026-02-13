@@ -1,0 +1,124 @@
+{
+  "agent_name": "Marketing Coordinator",
+  "agent_id": "698f3a9fbfc1a00f734aa677",
+  "description": "Orchestrates content creation workflow, routes briefs to specialized agents, and aggregates final marketing package with content, SEO recommendations, and graphics",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_summary": "string",
+    "content": {
+      "blog_post": {
+        "title": "string",
+        "meta_description": "string",
+        "content": "string",
+        "word_count": "number",
+        "summary": "string"
+      },
+      "social_media_posts": [
+        {
+          "platform": "string",
+          "content": "string",
+          "hashtags": "string"
+        }
+      ]
+    },
+    "seo_analysis": {
+      "primary_keywords": [
+        {
+          "keyword": "string",
+          "search_volume": "string",
+          "difficulty": "string",
+          "intent": "string"
+        }
+      ],
+      "secondary_keywords": [
+        {
+          "keyword": "string",
+          "search_volume": "string",
+          "difficulty": "string"
+        }
+      ],
+      "meta_recommendations": {
+        "title": "string",
+        "description": "string"
+      },
+      "optimization_tips": [
+        "string"
+      ]
+    },
+    "graphics": {
+      "images": [
+        {
+          "title": "string",
+          "description": "string",
+          "use_case": "string"
+        }
+      ],
+      "design_notes": "string"
+    },
+    "status": "string"
+  },
+  "example_response": {
+    "campaign_summary": "sample string",
+    "content": {
+      "blog_post": {
+        "title": "sample string",
+        "meta_description": "sample string",
+        "content": "sample string",
+        "word_count": 0,
+        "summary": "sample string"
+      },
+      "social_media_posts": [
+        {
+          "platform": "sample string",
+          "content": "sample string",
+          "hashtags": "sample string"
+        }
+      ]
+    },
+    "seo_analysis": {
+      "primary_keywords": [
+        {
+          "keyword": "sample string",
+          "search_volume": "sample string",
+          "difficulty": "sample string",
+          "intent": "sample string"
+        }
+      ],
+      "secondary_keywords": [
+        {
+          "keyword": "sample string",
+          "search_volume": "sample string",
+          "difficulty": "sample string"
+        }
+      ],
+      "meta_recommendations": {
+        "title": "sample string",
+        "description": "sample string"
+      },
+      "optimization_tips": [
+        "sample string"
+      ]
+    },
+    "graphics": {
+      "images": [
+        {
+          "title": "sample string",
+          "description": "sample string",
+          "use_case": "sample string"
+        }
+      ],
+      "design_notes": "sample string"
+    },
+    "status": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}
